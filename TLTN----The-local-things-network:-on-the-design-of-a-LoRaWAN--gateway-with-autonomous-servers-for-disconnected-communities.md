@@ -24,6 +24,8 @@ programming languages such as Python C, PHP, javascript, HTML and CSS as well as
 
 Tools such as the hostapd (WiFi as an access point) and the dnsmasq (combines DHCP and DNS server) allows to set up access via Wi-Fi and therefore access the graphical interface of LoRa App Server ( http: // IP: 8080) for registering a node, grafana (http: // IP: 3000) to add parameters or see the evolution of the measurements, Graphical interface (http: // IP: setting) for the choice (s) of use (see figure 4) et Useful services (http: // IP) for communities and others (see figure 5)... .
 
+![setting_ui](https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/setting_ui.JPG)
+
 Figure 4: Setting UI
 
 Figure 5: Useful services UI
