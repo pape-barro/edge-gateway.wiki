@@ -5,3 +5,19 @@ Massamba is a citizen like any other and is always interested in the quality of 
 
 There are many possible scenarios. Some are more urgent and require real-time processing, others are private, others are informational, others educational and the rest is simply due to lack of resources. We can find people who can afford it and who can subscribe to the Internet, but the majority of them are not wealthy enough to afford it. some points of collection or information sharing can be isolated, which requires an autonomous means of energy supply. It is clear that the need is more related to an unconnected community, to less affluent people with needs that can be as immediate as necessary for their activities.
 
+# Implementation architecture:
+Two types of gateways are proposed, a single channel based on the RFM96W RF module [19] [20] and a concentrator (8 channels) based on the Semtech SX1301 chip [18] and implemented by IMST [22] under the name Ic880A. Both operate on industrial, scientific and medical radio bands (ISM band) [21]. They are based on LoRa Server, an open source LoRaWAN network server [06] offering a LoRa gateway bridge (publish the contents of UDP packets as JSON on MQTT), a LoRa server (responsible for the deduplication and processing of uplink frames received by the gateway (s), LoRaWAN Mac Layer processing and downlink data transmission planning), a LoRa application server (responsible for the device inventory part of a LoRaWAN infrastructure, join request processing, application payload processing and encryption) and a LoRa Geo Server. For each choice, a packet forwarder is required to retrieve the LoRa packets received by the gateway and transmit them to the gateway bridge using the IP / UDP protocol. Both procedures are similar with a few exceptions.
+...
+Figure 2: Edge gateway architecture
+For the full gateway, you need a LoRa gateway (based on the Hardware abstraction layer (HAL) driver) that will generate an output that will be interpreted by the Packet forwarder via a Serial Peripheral Interface (SPI) link to communicate with the LoRa Gateway Bridge . For the single channel, everything is included in the packet forwarder, including the HAL library. The firm must be adapted to the pines of the raspberry pi used to allow a good connection. For the full gateway, it was a question of writing a start.sh script (which allows not only to upgrade the firmware but also to install and execute the dependencies specified in the Mainfile and then launch the packet forwarder if all executions are successful (see figure 3)) and an edge-gateway.service service to start the process when the gateway starts.
+
+Figure 3: flow diagram (start.sh)
+The Telegraf [24] tool is used to subscribe to the MQTT broker (Moquitto [27]), to collect the messages (in JSON format) transmitted by the LoRa App Server and to inject it into the InfluxDB times series database [23]. Thanks to Grafana (The open platform for beautiful analytics and monitoring) [25], measurements can be retrieved on influxDB for analysis and monitoring. 
+
+programming languages such as Python C, PHP, javascript, HTML and CSS as well as shell script et the Apache2 web server are also an important asset, especially for the proposal of a graphical interface for the choice (s) of use and for the useful services for communities.
+
+Tools such as the hostapd (WiFi as an access point) and the dnsmasq (combines DHCP and DNS server) allows to set up access via Wi-Fi and therefore access the graphical interface of LoRa App Server ( http: // IP: 8080) for registering a node, grafana (http: // IP: 3000) to add parameters or see the evolution of the measurements, Graphical interface (http: // IP: setting) for the choice (s) of use (see figure 4) et Useful services (http: // IP) for communities and others (see figure 5)... .
+
+Figure 4: Setting UI
+
+Figure 5: Useful services UI
