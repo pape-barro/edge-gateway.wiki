@@ -28,6 +28,6 @@ Tools such as the hostapd (WiFi as an access point) and the dnsmasq (combines DH
 
 Figure 4: Setting UI
 
-![services_ui](https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/services.JPG)
+![services_ui](https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/service_ui.JPG)
 
 Figure 5: services UI
