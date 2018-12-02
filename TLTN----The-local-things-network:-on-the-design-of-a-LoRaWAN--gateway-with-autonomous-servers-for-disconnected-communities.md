@@ -20,7 +20,7 @@ Figure 2: flow diagram (start.sh)
 
 The Telegraf [7] tool is used to subscribe to the MQTT broker (Moquitto [8]), to collect the messages (in JSON format) transmitted by the LoRa App Server and to inject it into the InfluxDB times series database [9]. Thanks to Grafana (The open platform for beautiful analytics and monitoring) [10], measurements can be retrieved on influxDB for analysis and monitoring. 
 
-programming languages such as Python C, PHP, javascript, HTML and CSS as well as shell script et the Apache2 web server are also an important asset, especially for the proposal of a graphical interface for the choice (s) of use and for the useful services for communities.
+Programming languages such as Python C, PHP, javascript, HTML and CSS as well as shell script et the Apache2 web server are also an important asset, especially for the proposal of a graphical interface for the choice (s) of use and for the useful services for communities.
 
 Tools such as the hostapd (WiFi as an access point) and the dnsmasq (combines DHCP and DNS server) allows to set up access via Wi-Fi and therefore access the graphical interface of LoRa App Server ( http://IP:8080) for registering a node, grafana (http://IP:3000) to add parameters or see the evolution of the measurements, Graphical interface (http://IP: setting) for the choice (s) of use (see figure 3) et Useful services (http://IP) for communities and others (see figure 4)... .
 
