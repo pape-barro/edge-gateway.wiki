@@ -13,7 +13,7 @@ Figure 2: Edge gateway architecture
 
 For the full gateway, you need a LoRa gateway (based on the Hardware abstraction layer (HAL) driver) that will generate an output that will be interpreted by the Packet forwarder via a Serial Peripheral Interface (SPI) link to communicate with the LoRa Gateway Bridge . For the single channel, everything is included in the packet forwarder, including the HAL library. The firm must be adapted to the pines of the raspberry pi used to allow a good connection. For the full gateway, it was a question of writing a start.sh script (which allows not only to upgrade the firmware but also to install and execute the dependencies specified in the Mainfile and then launch the packet forwarder if all executions are successful (see figure 3)) and an edge-gateway.service service to start the process when the gateway starts.
 
-https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/flow-diagram.JPG
+![flow diagram](https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/flow-diagram.JPG)
 Figure 3: flow diagram (start.sh)
 
 The Telegraf [24] tool is used to subscribe to the MQTT broker (Moquitto [27]), to collect the messages (in JSON format) transmitted by the LoRa App Server and to inject it into the InfluxDB times series database [23]. Thanks to Grafana (The open platform for beautiful analytics and monitoring) [25], measurements can be retrieved on influxDB for analysis and monitoring. 
