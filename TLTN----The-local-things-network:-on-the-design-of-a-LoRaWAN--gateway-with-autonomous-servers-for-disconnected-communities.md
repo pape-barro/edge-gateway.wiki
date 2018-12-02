@@ -6,17 +6,17 @@ Massamba is a citizen like any other and is always interested in the quality of 
 There are many possible scenarios. Some are more urgent and require real-time processing, others are private, others are informational, others educational and the rest is simply due to lack of resources. We can find people who can afford it and who can subscribe to the Internet, but the majority of them are not wealthy enough to afford it. some points of collection or information sharing can be isolated, which requires an autonomous means of energy supply. It is clear that the need is more related to an unconnected community, to less affluent people with needs that can be as immediate as necessary for their activities.
 
 # Implementation architecture:
-Two types of gateways are proposed, a single channel based on the RFM96W RF module [19] [20] and a concentrator (8 channels) based on the Semtech SX1301 chip [18] and implemented by IMST [22] under the name Ic880A. Both operate on industrial, scientific and medical radio bands (ISM band) [21]. They are based on LoRa Server, an open source LoRaWAN network server [06] offering a LoRa gateway bridge (publish the contents of UDP packets as JSON on MQTT), a LoRa server (responsible for the deduplication and processing of uplink frames received by the gateway (s), LoRaWAN Mac Layer processing and downlink data transmission planning), a LoRa application server (responsible for the device inventory part of a LoRaWAN infrastructure, join request processing, application payload processing and encryption) and a LoRa Geo Server. For each choice, a packet forwarder is required to retrieve the LoRa packets received by the gateway and transmit them to the gateway bridge using the IP / UDP protocol. Both procedures are similar with a few exceptions.
+Two types of gateways are proposed, a single channel based on the RFM96W RF module [1] [2] and a concentrator (8 channels) based on the Semtech SX1301 chip [3] and implemented by IMST [4] under the name Ic880A. Both operate on industrial, scientific and medical radio bands (ISM band) [5]. They are based on LoRa Server, an open source LoRaWAN network server [6] offering a LoRa gateway bridge (publish the contents of UDP packets as JSON on MQTT), a LoRa server (responsible for the deduplication and processing of uplink frames received by the gateway (s), LoRaWAN Mac Layer processing and downlink data transmission planning), a LoRa application server (responsible for the device inventory part of a LoRaWAN infrastructure, join request processing, application payload processing and encryption) and a LoRa Geo Server. For each choice, a packet forwarder is required to retrieve the LoRa packets received by the gateway and transmit them to the gateway bridge using the IP/UDP protocol. Both procedures are similar with a few exceptions.
 
 ![architechture](https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/gateway-arch.JPG)
 
-Figure 2: Edge gateway architecture
+Figure 1: Edge gateway architecture
 
-For the full gateway, you need a LoRa gateway (based on the Hardware abstraction layer (HAL) driver) that will generate an output that will be interpreted by the Packet forwarder via a Serial Peripheral Interface (SPI) link to communicate with the LoRa Gateway Bridge . For the single channel, everything is included in the packet forwarder, including the HAL library. The firm must be adapted to the pines of the raspberry pi used to allow a good connection. For the full gateway, it was a question of writing a start.sh script (which allows not only to upgrade the firmware but also to install and execute the dependencies specified in the Mainfile and then launch the packet forwarder if all executions are successful (see figure 3)) and an edge-gateway.service service to start the process when the gateway starts.
+For the full gateway, you need a LoRa gateway (based on the Hardware abstraction layer (HAL) driver) that will generate an output that will be interpreted by the Packet forwarder via a Serial Peripheral Interface (SPI) link to communicate with the LoRa Gateway Bridge . For the single channel, everything is included in the packet forwarder, including the HAL library. The firm must be adapted to the pines of the raspberry pi used to allow a good connection. For the full gateway, it was a question of writing a start.sh script (which allows not only to upgrade the firmware but also to install and execute the dependencies specified in the Mainfile and then launch the packet forwarder if all executions are successful (see figure 2)) and an edge-gateway.service service to start the process when the gateway starts.
 
 ![flow diagram](https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/flow-diagram.JPG)
 
-Figure 3: flow diagram (start.sh)
+Figure 2: flow diagram (start.sh)
 
 The Telegraf [24] tool is used to subscribe to the MQTT broker (Moquitto [27]), to collect the messages (in JSON format) transmitted by the LoRa App Server and to inject it into the InfluxDB times series database [23]. Thanks to Grafana (The open platform for beautiful analytics and monitoring) [25], measurements can be retrieved on influxDB for analysis and monitoring. 
 
@@ -31,3 +31,12 @@ Figure 4: Setting UI
 ![services_ui](https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/service_ui.JPG)
 
 Figure 5: services UI
+
+# References:
+* [1] hoperf RFM96W. http://www.hoperf.com/rf_transceiver/lora/RFM96W.html
+* [2] Raspberry Pi+ LoRa(TM) Expansion Board. Uputronics: https://store.uputronics.com/index.php?route=product/product&product_id=68
+* [3] Semtech SX1301. Wireless RF: https://www.semtech.com/products/wireless-rf/lora-gateways/SX1301
+* [4] iC880A - LoRaWAN® Concentrator 868MHz. Wireless Solutions: https://wireless-solutions.de/products/radiomodules/ic880a.html
+* [5] Industrial, Scientific and Medical Radio Band (ISM Band). techopedia: https://www.techopedia.com/definition/27785/industrial-scientific-and-medical-radio-band-ism-band
+* [6] LoRa Server, open-source LoRaWAN network-server. https://www.loraserver.io/
+
