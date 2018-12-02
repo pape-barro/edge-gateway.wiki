@@ -18,11 +18,11 @@ For the full gateway, you need a LoRa gateway (based on the Hardware abstraction
 
 Figure 2: flow diagram (start.sh)
 
-The Telegraf [24] tool is used to subscribe to the MQTT broker (Moquitto [27]), to collect the messages (in JSON format) transmitted by the LoRa App Server and to inject it into the InfluxDB times series database [23]. Thanks to Grafana (The open platform for beautiful analytics and monitoring) [25], measurements can be retrieved on influxDB for analysis and monitoring. 
+The Telegraf [7] tool is used to subscribe to the MQTT broker (Moquitto [8]), to collect the messages (in JSON format) transmitted by the LoRa App Server and to inject it into the InfluxDB times series database [9]. Thanks to Grafana (The open platform for beautiful analytics and monitoring) [10], measurements can be retrieved on influxDB for analysis and monitoring. 
 
 programming languages such as Python C, PHP, javascript, HTML and CSS as well as shell script et the Apache2 web server are also an important asset, especially for the proposal of a graphical interface for the choice (s) of use and for the useful services for communities.
 
-Tools such as the hostapd (WiFi as an access point) and the dnsmasq (combines DHCP and DNS server) allows to set up access via Wi-Fi and therefore access the graphical interface of LoRa App Server ( http: // IP: 8080) for registering a node, grafana (http: // IP: 3000) to add parameters or see the evolution of the measurements, Graphical interface (http: // IP: setting) for the choice (s) of use (see figure 4) et Useful services (http: // IP) for communities and others (see figure 5)... .
+Tools such as the hostapd (WiFi as an access point) and the dnsmasq (combines DHCP and DNS server) allows to set up access via Wi-Fi and therefore access the graphical interface of LoRa App Server ( http://IP:8080) for registering a node, grafana (http://IP:3000) to add parameters or see the evolution of the measurements, Graphical interface (http://IP: setting) for the choice (s) of use (see figure 4) et Useful services (http://IP) for communities and others (see figure 5)... .
 
 ![setting_ui](https://github.com/pape-barro/edge-gateway/blob/master/html/web/img/setting_ui.JPG)
 
@@ -39,4 +39,11 @@ Figure 5: services UI
 * [4] iC880A - LoRaWAN® Concentrator 868MHz. Wireless Solutions: https://wireless-solutions.de/products/radiomodules/ic880a.html
 * [5] Industrial, Scientific and Medical Radio Band (ISM Band). techopedia: https://www.techopedia.com/definition/27785/industrial-scientific-and-medical-radio-band-ism-band
 * [6] LoRa Server, open-source LoRaWAN network-server. https://www.loraserver.io/
+* [7] Telegraf. influx data: https://www.influxdata.com/time-series-platform/telegraf/
+* [8] Eclipse Mosquitto™. https://mosquitto.org/
+* [9] InfluxDB. influx data: https://www.influxdata.com/time-series-platform/influxdb/
+* [10] The open platform for beautiful . Grafana Labs : https://grafana.com/
+
+
+
 
